@@ -46,7 +46,7 @@ class Lock {
     }
 }
 
-const testP = new Pointer(height / 2, height / 2 , 0, (Math.PI / 240), 1);
+const testP = new Pointer(height / 2, height / 2 , 0, (Math.PI / 480), 1);
 testP.x;
 testP.y;
 testP.draw();
@@ -58,6 +58,9 @@ function loop() {
     lock.draw();
     testP.draw();
     testP.update();
+    lock.draw();
+    testP.draw();
+    testP.update();
 
   requestAnimationFrame(loop);
 }
@@ -66,6 +69,7 @@ loop();
 
 let curNum = 0;
 let cCount = 0;
+let newPhone = "";
 
 function clickHandler(){
     const trueA = (testP.a % (Math.PI * 2));
@@ -78,6 +82,10 @@ function clickHandler(){
         num = ((trueA * 10) / (Math.PI * 2));
     }
     console.log(num);
+    let numInt = Math.trunc(num);
+    newPhone += numInt;
+    let phone = document.getElementById("phone");
+    phone.setAttribute("value", newPhone);
     testP.s *= 1 + (0.82 ** cCount);
     testP.d *= -1;
 }
