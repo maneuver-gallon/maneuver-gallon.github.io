@@ -67,6 +67,7 @@ function loop() {
 
 loop();
 
+let phone = document.getElementById("phone");
 let curNum = 0;
 let cCount = 0;
 let newPhone = "";
@@ -84,7 +85,6 @@ function clickHandler(){
     console.log(num);
     let numInt = Math.trunc(num);
     newPhone += numInt;
-    let phone = document.getElementById("phone");
     phone.setAttribute("value", newPhone);
     testP.s *= 1 + (0.82 ** cCount);
     testP.d *= -1;
