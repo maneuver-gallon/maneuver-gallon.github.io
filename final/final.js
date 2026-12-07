@@ -1,8 +1,10 @@
 const canvas = document.querySelector("canvas");
 const ctx = canvas.getContext("2d");
 
-const width = (canvas.width = window.innerWidth);
-const height = (canvas.height = window.innerHeight);
+const width = (canvas.width = (window.innerHeight * .85));
+const height = (canvas.height = (window.innerHeight * .85));
+
+const univRadius = ((width < height) ? (height / 2) : (width / 2));
 
 class Pointer {
     constructor(x, y, a, s, d){
@@ -15,7 +17,7 @@ class Pointer {
     draw() {
         ctx.beginPath();
         ctx.moveTo(this.x, this.y);
-        ctx.lineTo((this.x + ((height / 4) * Math.cos(this.a))), (this.y + ((height / 4) * Math.sin(this.a))));
+        ctx.lineTo((this.x + ((univRadius * .9) * Math.cos(this.a))), (this.y + ((univRadius * .9) * Math.sin(this.a))));
         ctx.strokeStyle = "black";
         ctx.fillStyle = "black";
         ctx.lineWidth = 10;
@@ -33,7 +35,7 @@ class Lock {
     }
     draw() {
         ctx.beginPath();
-        ctx.arc(this.x, this.y, height / 4, 0, Math.PI * 2);
+        ctx.arc(this.x, this.y, univRadius * .9, 0, Math.PI * 2);
         ctx.fillStyle = "grey";
         ctx.strokeStyle = "black";
         ctx.lineWidth = 50;
@@ -41,14 +43,14 @@ class Lock {
         ctx.stroke();
 
         ctx.beginPath();
-        ctx.arc(this.x, this.y, height / 5.2, 0, Math.PI * 2);
+        ctx.arc(this.x, this.y, univRadius * 0.75, 0, Math.PI * 2);
         ctx.fillStyle = "black";
         ctx.fill();
 
         let path = new Path2D();
-            path.moveTo(this.x, this.y / 2.38);
-            path.lineTo(this.x * 1.03, this.y / 3.05);
-            path.lineTo(this.x * 0.97, this.y / 3.05);
+            path.moveTo(this.x, this.y / 4);
+            path.lineTo(this.x * 1.03, this.y / 6);
+            path.lineTo(this.x * 0.97, this.y / 6);
             path.closePath();
         ctx.fillStyle = "red";
         ctx.fill(path);
@@ -75,19 +77,22 @@ CanvasRenderingContext2D.prototype.fillTextCircle = function(text,x,y,radius,a, 
 
 CanvasRenderingContext2D.prototype.radialLines = function(c,x,y,radius,a, s){
         let numRadsPerLine = 2*Math.PI / c;
+        
         this.save();
         this.translate(x,y);
         this.rotate(a);
 
         for(var i=0;i<c;i++){
+            
             this.save();
             this.rotate(i*numRadsPerLine);
             this.beginPath();
-            this.fillStyle = "white";
+            this.strokeStyle = "white";
             this.lineWidth = 2;
             this.moveTo(0,-radius);
-            this.lineTo(0, -radius + 2);
+            this.lineTo(0,-radius + s);
             this.stroke();
+            console.log(i);
             this.restore();
         }
         this.restore();
@@ -99,9 +104,9 @@ CanvasRenderingContext2D.prototype.radialLines = function(c,x,y,radius,a, s){
 class Wheel {
     constructor(a, s, d){
         this.text = "00   05   10   15   20   25   30   35   40   45   50   55   60   65   70   75   80   85   90   95   ";
-        this.x = height / 3;
-        this.y = height / 3;
-        this.radius = height / 6;
+        this.x = univRadius;
+        this.y = univRadius;
+        this.radius = univRadius * .64;
         this.a = a;
         this.s = s;
         this.d = d;
@@ -109,12 +114,13 @@ class Wheel {
     
     draw(){
         ctx.beginPath();
-        ctx.arc(this.x, this.y, height / 8, 0, Math.PI * 2);
+        ctx.arc(this.x, this.y, univRadius * .5, 0, Math.PI * 2);
         ctx.fillStyle = "grey";
         ctx.fill();
-        ctx.fillTextCircle(this.text, this.x, this.y, this.radius * .8, this.a - (2 * Math.PI / 200), 15);
-        ctx.fillTextCircle("| | | | | | | | | | | | | | | | | | | | ", this.x, this.y, this.radius, this.a - (2 * Math.PI / 100), 20);
-        ctx.fillTextCircle("| | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | ", this.x, this.y, this.radius * 1.08, this.a - (2 * Math.PI / 150), 10);
+        ctx.fillText("BOOBS", this.x, this.y);
+        ctx.fillTextCircle(this.text, this.x, this.y, this.radius, this.a - (2 * Math.PI / 100), 20);
+        ctx.radialLines(20, univRadius, univRadius, univRadius * .75, this.a - (2 * Math.PI / 100), 40);
+        ctx.radialLines(100, univRadius, univRadius, univRadius * .75, this.a - (2 * Math.PI / 100), 10);
         
     }
     update() {
@@ -122,26 +128,26 @@ class Wheel {
     }
 }
 
-const testP = new Pointer(height / 3, height / 3 , 0, (Math.PI / 480), 1);
-testP.x;
-testP.y;
-testP.draw();
+const pointer = new Pointer(univRadius, univRadius , 0, (Math.PI / 480), 1);
+pointer.x;
+pointer.y;
+pointer.draw();
 
-const testW = new Wheel(Math.PI / 2, (Math.PI / 360), 1);
-testW.draw();
+const wheel = new Wheel(Math.PI / 2, (Math.PI / 480), 1);
+wheel.draw();
 
-const lock = new Lock(height / 3, height / 3);
+const lock = new Lock(univRadius, univRadius);
 lock.draw();
 
 function loop() {
     lock.draw();
-    testW.draw(testW.text, testW.x, testW.y, height / 6, testW.a);
-    testW.update();
+    wheel.draw(wheel.text, wheel.x, wheel.y, univRadius * .6, wheel.a);
+    wheel.update();
 
   requestAnimationFrame(loop);
 }
 
-loop()
+loop();
 
 
 let phone = document.getElementById("phone");
@@ -156,18 +162,21 @@ ctx.font = "bold 30px Serif";
 
 
 function clickHandler(){
-    const trueA = (testW.a % (Math.PI * 2));
+    const trueA = (wheel.a % (Math.PI * 2));
     let num = 0;
     cCount += 1;
-    if (trueA < 0){
-        num = 100 + ((trueA * 100) / (Math.PI * 2));
-    }
-    else {
-        num = ((trueA * 100) / (Math.PI * 2));
-    }
+    
+    num = Math.trunc(((trueA * 100) / (Math.PI * 2)));
+    
     console.log(trueA * (180 / Math.PI));
     console.log(num);
-    let numInt = 100 - Math.trunc(num);
+    let numInt = 0;
+    if (num < 0){
+        numInt = -Math.trunc(num);
+    }
+    else{
+        numInt = 100 - Math.trunc(num);
+    }
     if (numInt < 10){
         newPhone += "0" + numInt;
     }
@@ -179,10 +188,11 @@ function clickHandler(){
         window.alert("You entered:" + " " + newPhone + "! Thank you!");
     }
     else {
-        testW.s *= 1 + 0.1;
-        testW.d *= -1;
+        
+        wheel.s *= 1 + 0.3;
+        wheel.d *= -1;
     }
     
 }
-ctx.radialLines(10, height / 3, height / 3, height / 8, 0);
+
 window.addEventListener("click", clickHandler);
