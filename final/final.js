@@ -86,8 +86,14 @@ function clickHandler(){
     let numInt = Math.trunc(num);
     newPhone += numInt;
     phone.setAttribute("value", newPhone);
-    testP.s *= 1 + (0.82 ** cCount);
-    testP.d *= -1;
+    if (cCount >= 10){
+        window.alert("You entered:" + " " + newPhone + "! Thank you!");
+    }
+    else {
+        testP.s *= 1 + (0.82 ** cCount);
+        testP.d *= -1;
+    }
+    
 }
 
 window.addEventListener("click", clickHandler);
