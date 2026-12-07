@@ -15,7 +15,7 @@ class Pointer {
     draw() {
         ctx.beginPath();
         ctx.moveTo(this.x, this.y);
-        ctx.lineTo((this.x + (350 * Math.cos(this.a))), (this.y + (350 * Math.sin(this.a))));
+        ctx.lineTo((this.x + ((height / 4) * Math.cos(this.a))), (this.y + ((height / 4) * Math.sin(this.a))));
         ctx.strokeStyle = "black";
         ctx.fillStyle = "black";
         ctx.lineWidth = 10;
@@ -33,25 +33,41 @@ class Lock {
     }
     draw() {
         ctx.beginPath();
-        ctx.arc(this.x, this.y, 350, 0, Math.PI * 2);
+        ctx.arc(this.x, this.y, height / 4, 0, Math.PI * 2);
         ctx.fillStyle = "grey";
         ctx.strokeStyle = "black";
         ctx.lineWidth = 50;
         ctx.fill();
         ctx.stroke();
         ctx.beginPath();
-        ctx.arc(this.x, this.y, 250, 0, Math.PI * 2);
+        ctx.arc(this.x, this.y, height / 5.2, 0, Math.PI * 2);
         ctx.fillStyle = "black";
         ctx.fill();
     }
 }
 
-const testP = new Pointer(height / 2, height / 2 , 0, (Math.PI / 480), 1);
+CanvasRenderingContext2D.prototype.fillTextCircle = function(text,x,y,radius,startRotation){
+   var numRadsPerLetter = 2*Math.PI / text.length;
+   this.save();
+   this.translate(x,y);
+   this.rotate(startRotation);
+
+   for(var i=0;i<text.length;i++){
+      this.save();
+      this.rotate(i*numRadsPerLetter);
+      this.fillStyle = "white";
+      this.fillText(text[i],0,-radius);
+      this.restore();
+   }
+   this.restore();
+}
+
+const testP = new Pointer(height / 3, height / 3 , 0, (Math.PI / 480), 1);
 testP.x;
 testP.y;
 testP.draw();
 
-const lock = new Lock(height / 2, height / 2);
+const lock = new Lock(height / 3, height / 3);
 lock.draw();
 
 function loop() {
@@ -61,6 +77,7 @@ function loop() {
     lock.draw();
     testP.draw();
     testP.update();
+    ctx.fillTextCircle(" 0 1 2 3 4 5 6 7 8 9", height / 3, height / 3, height / 4, Math.PI / 2);
 
   requestAnimationFrame(loop);
 }
@@ -71,6 +88,12 @@ let phone = document.getElementById("phone");
 let curNum = 0;
 let cCount = 0;
 let newPhone = "";
+
+
+
+
+ctx.font = "bold 30px Serif";
+
 
 function clickHandler(){
     const trueA = (testP.a % (Math.PI * 2));
@@ -90,7 +113,7 @@ function clickHandler(){
         window.alert("You entered:" + " " + newPhone + "! Thank you!");
     }
     else {
-        testP.s *= 1 + (0.82 ** cCount);
+        testP.s *= 1 + 0.2;
         testP.d *= -1;
     }
     
