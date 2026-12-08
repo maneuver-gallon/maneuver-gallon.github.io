@@ -1,17 +1,66 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Enter your phone number!</title>
-    
+    <title>Lock & Key | Newsletter Signup</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Let's keep in touch!</h1>
-    <label for="phone">Phone Number:</label>
-    <input type="text" readonly="true" id="phone" name="phone" placeholder="XXX-XXX-XXXX" maxlength="10">
-    <br>
-    <canvas></canvas>
-    <script src="final.js"></script>
+
+    <header>
+        <h1>Lock &amp; Key Locksmith</h1>
+        <p>Reliable. Secure. Local.</p>
+    </header>
+
+    <main>
+        <section class="signup-card" aria-labelledby="signup-heading">
+
+            <h2 id="signup-heading">Unlock Exclusive Offers</h2>
+
+            <p class="description">
+                Sign up for locksmith discounts, security tips,
+                and special offers delivered straight to your phone.
+            </p>
+
+            <!-- Dynamically displayed phone number -->
+            <div class="phone-display">
+                <span class="display-label">Your phone number</span>
+                <p id="phone" aria-live="polite">
+                    (XXX)-XXX-XXXX
+                </p>
+            </div>
+
+                <button type="submit">Sign Me Up</button>
+
+                <p id="consent-text" class="consent">
+                    By signing up, you agree to receive recurring
+                    marketing text messages. Message and data rates
+                    may apply. Reply STOP to unsubscribe.
+                    Consent is not a condition of purchase.
+                </p>
+
+            </form>
+
+        </section>
+
+        <!-- Reserved space for custom Canvas API code -->
+        <section class="canvas-container" aria-label="Interactive area">
+            <canvas id="canvas width="1000" height="500">
+                Your browser does not support HTML canvas.
+            </canvas>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Lock &amp; Key Locksmith</p>
+    </footer>
+
+    <!-- Add your JavaScript here -->
+    <!-- <script src="script.js"></script> -->
+     <script src="final.js"></script>
+
 </body>
 </html>

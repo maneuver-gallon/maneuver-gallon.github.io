@@ -7,13 +7,19 @@ const height = (canvas.height = (window.innerHeight * .85));
 const cnvCenter = ((width > height) ? height / 2 : width / 2);
 
 ctx.beginPath();
-ctx.strokeStyle = "grey";
-ctx.lineWidth = 50;
-ctx.arc(cnvCenter, cnvCenter * .15, cnvCenter * .6, 0, Math.PI, true);
+ctx.strokeStyle = "black";
+ctx.lineWidth = 55 * cnvCenter / 400;
+ctx.arc(cnvCenter, cnvCenter * .55, cnvCenter * .6 * .8, 0, Math.PI, true);
 ctx.stroke();
 
 ctx.beginPath();
-ctx.arc(cnvCenter, cnvCenter * 0.9, cnvCenter * 1, 0, Math.PI * 2);
+ctx.strokeStyle = "grey";
+ctx.lineWidth = 50 * cnvCenter / 400;
+ctx.arc(cnvCenter, cnvCenter * .55, cnvCenter * .6 * .8, 0, Math.PI, true);
+ctx.stroke();
+
+ctx.beginPath();
+ctx.arc(cnvCenter, cnvCenter * 0.9 * 1.2, cnvCenter * .8, 0, Math.PI * 2);
 ctx.fillStyle = "grey";
 ctx.strokeStyle = "black";
 ctx.lineWidth = 2;
@@ -50,7 +56,7 @@ class Lock {
     }
     draw() {
         ctx.beginPath();
-        ctx.arc(this.x, this.y, cnvCenter * .9, 0, Math.PI * 2);
+        ctx.arc(this.x, this.y, cnvCenter * .9 * .8, 0, Math.PI * 2);
         ctx.fillStyle = "grey";
         ctx.strokeStyle = "black";
         ctx.lineWidth = 2;
@@ -58,9 +64,9 @@ class Lock {
         ctx.stroke();
 
         let path = new Path2D();
-            path.moveTo(this.x, this.y / 6);
-            path.lineTo(this.x * 1.02, this.y * 0.105);
-            path.lineTo(this.x * 0.98, this.y * 0.105);
+            path.moveTo(this.x, this.y * .45);
+            path.lineTo(this.x * 1.02, this.y * .4);
+            path.lineTo(this.x * 0.98, this.y * .4);
             path.closePath();
         ctx.fillStyle = "darkred";
         ctx.fill(path);
@@ -68,18 +74,23 @@ class Lock {
     }
 }
 
-CanvasRenderingContext2D.prototype.textCircle = function(text,x,y,radius,a, s){
-        let numRadsPerLetter = 2*Math.PI / text.length;
+CanvasRenderingContext2D.prototype.textCircle = function(x,y,radius,a, s){
+        
         this.save();
         this.translate(x,y);
         this.rotate(a);
 
-        for(var i=0;i<text.length;i++){
+        for(var i=0;i<96;i += 5){
             this.save();
-            this.rotate(i*numRadsPerLetter);
+            this.rotate(i * Math.PI * 2 / 100);
             this.fillStyle = "white";
-            this.font = (s * cnvCenter / 200) + "pt Monospace";
-            this.fillText(text[i],0,-radius);
+            this.font = (s * cnvCenter * .8 / 200) + "pt Monospace";
+            if (i < 10){
+                this.fillText("0" + i,0,-radius);
+            }
+            else{
+                this.fillText(i,0,-radius);
+            }
             this.restore();
         }
         this.restore();
@@ -123,8 +134,8 @@ class Wheel {
     constructor(a, s, d){
         this.text = "00   05   10   15   20   25   30   35   40   45   50   55   60   65   70   75   80   85   90   95   ";
         this.x = cnvCenter;
-        this.y = cnvCenter;
-        this.radius = cnvCenter * .65;
+        this.y = cnvCenter * 1.2;
+        this.radius = cnvCenter * .63 * .8;
         this.a = a;
         this.s = s;
         this.d = d;
@@ -132,17 +143,17 @@ class Wheel {
     
     draw(){
         ctx.beginPath();
-        ctx.arc(this.x, this.y, cnvCenter * 0.83, 0, Math.PI * 2);
+        ctx.arc(this.x, this.y, cnvCenter * 0.83 * .8, 0, Math.PI * 2);
         ctx.fillStyle = "black";
         ctx.fill();
         
         ctx.beginPath();
-        ctx.arc(this.x, this.y, cnvCenter * .4, 0, Math.PI * 2);
+        ctx.arc(this.x, this.y, cnvCenter * .4 * .8, 0, Math.PI * 2);
         ctx.strokeStyle = "grey";
         ctx.stroke();
-        ctx.textCircle(this.text, this.x, this.y, this.radius, this.a - (2 * Math.PI / 100), 16);
-        ctx.radialLines(20, cnvCenter, cnvCenter, cnvCenter * .83, this.a - (2 * Math.PI / 100), 40);
-        ctx.radialLines(100, cnvCenter, cnvCenter, cnvCenter * .83, this.a - (2 * Math.PI / 100), 10);
+        ctx.textCircle(this.x, this.y, this.radius, this.a - (2 * Math.PI / 100), 16);
+        ctx.radialLines(20, this.x, this.y, cnvCenter * .83 * .8, this.a - (2 * Math.PI / 100), 40 * cnvCenter / 400);
+        ctx.radialLines(100, this.x, this.y, cnvCenter * .83 * .8, this.a - (2 * Math.PI / 100), 15 * cnvCenter / 400);
 
         // ctx.rotateText("Muster", cnvCenter, cnvCenter, this.a - (2 * Math.PI / 100), 10);
         
@@ -157,7 +168,7 @@ const pointer = new Pointer(cnvCenter, cnvCenter , 0, (Math.PI / 480), 1);
 const wheel = new Wheel(Math.PI / 2, (Math.PI / 480), 1);
 wheel.draw();
 
-const lock = new Lock(cnvCenter, cnvCenter);
+const lock = new Lock(cnvCenter, cnvCenter * 1.2);
 lock.draw();
 
 function loop() {
@@ -179,7 +190,7 @@ let newPhone = "";
 
 
 
-ctx.font = "bold 30px Serif";
+
 
 
 function clickHandler(){
@@ -204,11 +215,11 @@ function clickHandler(){
     else{
         newPhone += numInt;
     }
-    phone.setAttribute("value", newPhone);
+    phone.innerText = newPhone;
     if (cCount >= 5){
         window.alert("You entered:" + " " + newPhone + "! Thank you!");
         newPhone = "";
-        phone.setAttribute("value", newPhone);
+        phone.innerText = newPhone;
         cCount = 0;
         wheel.s = (Math.PI / 480);
         wheel.d = 1;
