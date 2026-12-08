@@ -215,7 +215,7 @@ function clickHandler(){
     }
     else {
         
-        wheel.s *= 1 + 0.3;
+        wheel.s *= 1 + 0.35;
         wheel.d *= -1;
     }
     
