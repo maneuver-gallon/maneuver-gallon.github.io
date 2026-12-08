@@ -217,7 +217,7 @@ function clickHandler(){
     else{
         newPhone += numInt;
     }
-    let neatPhone = newPhone.replace(/(\d{3})(\d{3})(\d{4})/, "$1-$2-$3")
+    let neatPhone = newPhone.replace(/(\d{3})(\d{3})(\d{4})/, "($1)-$2-$3")
     
     phone.innerText = neatPhone;
     if (cCount >= 5){
