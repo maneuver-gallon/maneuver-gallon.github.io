@@ -1,10 +1,10 @@
 const canvas = document.querySelector("canvas");
 const ctx = canvas.getContext("2d");
 
-const width = (canvas.width = (window.innerHeight * .85));
+const width = (canvas.width = (window.innerWidth * .85));
 const height = (canvas.height = (window.innerHeight * .85));
 
-const cnvCenter = ((width < height) ? (height / 2) : (width / 2));
+const cnvCenter = ((width > height) ? height / 2 : width / 2);
 
 ctx.beginPath();
 ctx.strokeStyle = "grey";
@@ -78,7 +78,7 @@ CanvasRenderingContext2D.prototype.textCircle = function(text,x,y,radius,a, s){
             this.save();
             this.rotate(i*numRadsPerLetter);
             this.fillStyle = "white";
-            this.font = s + "px Monospace"
+            this.font = (s * cnvCenter / 200) + "pt Monospace";
             this.fillText(text[i],0,-radius);
             this.restore();
         }
@@ -112,7 +112,7 @@ CanvasRenderingContext2D.prototype.rotateText = function(text,x,y,a,s){
         this.save();
         this.translate(x,y);
         this.rotate(a);
-        this.font = s + "px Roboto";
+        this.font = s + "pt Roboto";
         this.fillStyle = "black";
         this.fillText(text, -210, 40);
         this.restore();
@@ -137,14 +137,14 @@ class Wheel {
         ctx.fill();
         
         ctx.beginPath();
-        ctx.arc(this.x, this.y, cnvCenter * .5, 0, Math.PI * 2);
-        ctx.fillStyle = "grey";
-        ctx.fill();
-        ctx.textCircle(this.text, this.x, this.y, this.radius, this.a - (2 * Math.PI / 100), 40);
+        ctx.arc(this.x, this.y, cnvCenter * .4, 0, Math.PI * 2);
+        ctx.strokeStyle = "grey";
+        ctx.stroke();
+        ctx.textCircle(this.text, this.x, this.y, this.radius, this.a - (2 * Math.PI / 100), 16);
         ctx.radialLines(20, cnvCenter, cnvCenter, cnvCenter * .83, this.a - (2 * Math.PI / 100), 40);
         ctx.radialLines(100, cnvCenter, cnvCenter, cnvCenter * .83, this.a - (2 * Math.PI / 100), 10);
 
-        ctx.rotateText("Muster", cnvCenter, cnvCenter, this.a - (2 * Math.PI / 100), 150);
+        // ctx.rotateText("Muster", cnvCenter, cnvCenter, this.a - (2 * Math.PI / 100), 10);
         
     }
     update() {
