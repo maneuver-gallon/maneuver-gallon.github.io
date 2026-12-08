@@ -102,7 +102,7 @@ CanvasRenderingContext2D.prototype.radialLines = function(c,x,y,radius,a, s){
             this.moveTo(0,-radius);
             this.lineTo(0,-radius + s);
             this.stroke();
-            console.log(i);
+            // console.log(i);
             this.restore();
         }
         this.restore();
