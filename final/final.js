@@ -186,6 +186,7 @@ let phone = document.getElementById("phone");
 let curNum = 0;
 let cCount = 0;
 let newPhone = "";
+let isDisabled = false;
 
 
 
@@ -194,6 +195,7 @@ let newPhone = "";
 
 
 function clickHandler(){
+    if (isDisabled == false){
     const trueA = (wheel.a % (Math.PI * 2));
     let num = 0;
     cCount += 1;
@@ -215,11 +217,15 @@ function clickHandler(){
     else{
         newPhone += numInt;
     }
-    phone.innerText = newPhone;
+    let neatPhone = newPhone.replace(/(\d{3})(\d{3})(\d{4})/, "$1-$2-$3")
+    
+    phone.innerText = neatPhone;
     if (cCount >= 5){
-        window.alert("You entered:" + " " + newPhone + "! Thank you!");
-        newPhone = "";
-        phone.innerText = newPhone;
+        isDisabled = true;
+        submit.removeAttribute("disabled");
+        sDis = false;
+        idiot.removeAttribute("disabled");
+        iDis = false;
         cCount = 0;
         wheel.s = (Math.PI / 480);
         wheel.d = 1;
@@ -229,9 +235,32 @@ function clickHandler(){
         wheel.s *= 1 + 0.35;
         wheel.d *= -1;
     }
-    
+    }
 }
 
-window.addEventListener("click", clickHandler);
+canvas.addEventListener("click", clickHandler);
 
+let submit = document.getElementById("submit");
+let idiot = document.getElementById("idiot");
 
+let sDis = true;
+let iDis = true;
+
+submit.addEventListener("click", function(){
+    if (sDis == false){
+    sDis = true;
+    iDis = true;
+    window.alert("You entered:" + " " + phone.innerText + "! Thank you!");
+    }
+});
+
+idiot.addEventListener("click", function(){
+    if (iDis == false){
+    sDis = true;
+    iDis = true;
+    newPhone = "";
+    neatPhone = "(XXX)-XXX-XXXX";
+    phone.innerText = neatPhone;
+    isDisabled = false;
+    }
+});
